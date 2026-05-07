@@ -1,0 +1,55 @@
+export const initialData = {
+  users: [
+    { id: "u1", name: "Marek Kowalski", role: "Partner", email: "m.kowalski@kancelaria.pl", color: "#c9a84c", active: true },
+    { id: "u2", name: "Anna Wiśniewska", role: "Adwokat", email: "a.wisniewska@kancelaria.pl", color: "#4c8bc9", active: true },
+    { id: "u3", name: "Piotr Nowak", role: "Aplikant", email: "p.nowak@kancelaria.pl", color: "#4cc98a", active: true },
+    { id: "u4", name: "Katarzyna Zając", role: "Sekretariat", email: "k.zajac@kancelaria.pl", color: "#c94c8b", active: true },
+  ],
+  cases: [
+    { id: "c1", number: "2024/001", title: "Spór o nieruchomość - Kowalczyk vs. Malinowski", client: "Jan Kowalczyk", type: "Cywilna", status: "Aktywna", assignedTo: "u2", openDate: "2024-01-15", court: "Sąd Rejonowy w Warszawie", description: "Spór o własność działki nr 123/4 w Legionowie.", nextHearing: "2025-06-15", priority: "Wysoki", billableHours: 42.5, hourlyRate: 350 },
+    { id: "c2", number: "2024/002", title: "Rozwód - Nowak", client: "Maria Nowak", type: "Rodzinna", status: "Aktywna", assignedTo: "u1", openDate: "2024-02-20", court: "Sąd Okręgowy w Warszawie", description: "Postępowanie rozwodowe z orzeczeniem winy.", nextHearing: "2025-05-28", priority: "Średni", billableHours: 18, hourlyRate: 400 },
+    { id: "c3", number: "2024/003", title: "Sprawa karna - Wiśniewski", client: "Tomasz Wiśniewski", type: "Karna", status: "Aktywna", assignedTo: "u2", openDate: "2024-03-01", court: "Sąd Rejonowy dla Warszawy-Śródmieścia", description: "Obrona w sprawie karnej o oszustwo.", nextHearing: "2025-06-02", priority: "Wysoki", billableHours: 65, hourlyRate: 450 },
+    { id: "c4", number: "2024/004", title: "Ugoda pracownicza - Firma ABC", client: "Firma ABC Sp. z o.o.", type: "Pracownicza", status: "Zamknięta", assignedTo: "u1", openDate: "2024-01-05", court: "Sąd Pracy w Warszawie", description: "Ugoda z byłym pracownikiem.", nextHearing: null, priority: "Niski", billableHours: 12, hourlyRate: 380 },
+    { id: "c5", number: "2024/005", title: "Windykacja - Przedsiębiorstwo XYZ", client: "Przedsiębiorstwo XYZ", type: "Gospodarcza", status: "Aktywna", assignedTo: "u3", openDate: "2024-04-10", court: "Sąd Okręgowy w Warszawie", description: "Odzyskanie należności od dłużnika.", nextHearing: "2025-07-10", priority: "Średni", billableHours: 8, hourlyRate: 320 },
+  ],
+  documents: [
+    { id: "d1", name: "Pozew o zapłatę - Kowalczyk.pdf", type: "Pozew", caseId: "c1", uploadDate: "2024-01-16", uploadedBy: "u2", size: "324 KB", ocr: true, duplicate: false, status: "Zaakceptowany", tags: ["pozew", "nieruchomość"] },
+    { id: "d2", name: "Umowa o pracę - ABC Sp. z o.o.docx", type: "Umowa", caseId: "c4", uploadDate: "2024-01-10", uploadedBy: "u1", size: "128 KB", ocr: false, duplicate: false, status: "Zaakceptowany", tags: ["umowa", "praca"] },
+    { id: "d3", name: "Pismo procesowe - Nowak.pdf", type: "Pismo", caseId: "c2", uploadDate: "2024-02-22", uploadedBy: "u2", size: "210 KB", ocr: true, duplicate: false, status: "Oczekujący", tags: ["pismo", "rozwód"] },
+    { id: "d4", name: "Odpowiedź na pozew - Malinowski.pdf", type: "Pozew", caseId: "c1", uploadDate: "2024-03-05", uploadedBy: "u4", size: "189 KB", ocr: true, duplicate: false, status: "Zaakceptowany", tags: ["odpowiedź", "nieruchomość"] },
+    { id: "d5", name: "Akt oskarżenia - Wiśniewski.pdf", type: "Pismo", caseId: "c3", uploadDate: "2024-03-02", uploadedBy: "u2", size: "412 KB", ocr: true, duplicate: false, status: "Zaakceptowany", tags: ["oskarżenie", "karne"] },
+    { id: "d6", name: "Pozew - kopia.pdf", type: "Pozew", caseId: "c1", uploadDate: "2024-04-01", uploadedBy: "u4", size: "324 KB", ocr: true, duplicate: true, status: "Duplikat", tags: ["pozew"] },
+  ],
+  invoices: [
+    { id: "i1", number: "FV/2024/001", client: "Jan Kowalczyk", caseId: "c1", amount: 14875, tax: 0.23, status: "Opłacona", issueDate: "2024-02-28", dueDate: "2024-03-14", paidDate: "2024-03-10", ksefStatus: "Wystawiona", issuedBy: "u1", items: [{ desc: "Usługi prawne - styczeń 2024", hours: 42.5, rate: 350 }] },
+    { id: "i2", number: "FV/2024/002", client: "Maria Nowak", caseId: "c2", amount: 7200, tax: 0.23, status: "Oczekująca", issueDate: "2024-03-31", dueDate: "2024-04-14", paidDate: null, ksefStatus: "Wystawiona", issuedBy: "u1", items: [{ desc: "Usługi prawne - marzec 2024", hours: 18, rate: 400 }] },
+    { id: "i3", number: "FV/2024/003", client: "Tomasz Wiśniewski", caseId: "c3", amount: 29250, tax: 0.23, status: "Przeterminowana", issueDate: "2024-04-30", dueDate: "2024-05-14", paidDate: null, ksefStatus: "Wystawiona", issuedBy: "u2", items: [{ desc: "Obrona prawna - sprawa karna", hours: 65, rate: 450 }] },
+    { id: "i4", number: "FV/2024/004", client: "Firma ABC Sp. z o.o.", caseId: "c4", amount: 4560, tax: 0.23, status: "Opłacona", issueDate: "2024-02-15", dueDate: "2024-03-01", paidDate: "2024-02-28", ksefStatus: "Wystawiona", issuedBy: "u1", items: [{ desc: "Obsługa prawna - styczeń-luty 2024", hours: 12, rate: 380 }] },
+  ],
+  hearings: [
+    { id: "h1", caseId: "c1", title: "Rozprawa I - Kowalczyk vs Malinowski", date: "2025-06-15", time: "10:00", court: "Sąd Rejonowy w Warszawie", room: "Sala 12", assignedTo: "u2", notes: "Przygotować dokumentację zdjęciową działki.", reminder: true, status: "Nadchodzące" },
+    { id: "h2", caseId: "c2", title: "Rozprawa - Nowak (rozwód)", date: "2025-05-28", time: "14:30", court: "Sąd Okręgowy w Warszawie", room: "Sala 5", assignedTo: "u1", notes: "Zeznania świadków - lista w aktach.", reminder: true, status: "Nadchodzące" },
+    { id: "h3", caseId: "c3", title: "Posiedzenie przygotowawcze - Wiśniewski", date: "2025-06-02", time: "09:00", court: "SR Warszawa-Śródmieście", room: "Sala 8", assignedTo: "u2", notes: "Wniosek o wyłączenie dowodów.", reminder: true, status: "Nadchodzące" },
+    { id: "h4", caseId: "c1", title: "Rozprawa II - Kowalczyk vs Malinowski", date: "2025-07-10", time: "11:00", court: "Sąd Rejonowy w Warszawie", room: "Sala 12", assignedTo: "u2", notes: "", reminder: false, status: "Planowane" },
+    { id: "h5", caseId: "c4", title: "Zatwierdzenie ugody", date: "2024-12-10", time: "10:00", court: "Sąd Pracy w Warszawie", room: "Sala 3", assignedTo: "u1", notes: "Ugoda zaakceptowana.", reminder: false, status: "Zakończone" },
+  ],
+  messages: [
+    { id: "m1", fromId: "u2", toId: null, group: true, content: "Proszę o aktualizację statusu sprawy Kowalczyk - mamy rozrawę za 2 tygodnie.", timestamp: "2025-05-05T09:15:00", read: false, channel: "general" },
+    { id: "m2", fromId: "u1", toId: null, group: true, content: "Dokumentacja gotowa, wysłałem do klienta do weryfikacji.", timestamp: "2025-05-05T10:30:00", read: false, channel: "general" },
+    { id: "m3", fromId: "u4", toId: "u2", group: false, content: "Anno, masz dziś 14:30 spotkanie z klientem Nowak.", timestamp: "2025-05-05T11:00:00", read: false, channel: "direct" },
+    { id: "m4", fromId: "u3", toId: null, group: true, content: "Czy ktoś może sprawdzić moje pismo w sprawie XYZ przed wysłaniem?", timestamp: "2025-05-05T11:45:00", read: true, channel: "general" },
+  ],
+  tasks: [
+    { id: "t1", title: "Przygotować pismo procesowe", caseId: "c1", assignedTo: "u2", createdBy: "u1", dueDate: "2025-06-10", status: "W trakcie", priority: "Wysoki" },
+    { id: "t2", title: "Wysłać fakturę do klienta Nowak", caseId: "c2", assignedTo: "u4", createdBy: "u1", dueDate: "2025-05-20", status: "Do zrobienia", priority: "Średni" },
+    { id: "t3", title: "Zebrać dokumenty - sprawa karna", caseId: "c3", assignedTo: "u3", createdBy: "u2", dueDate: "2025-05-25", status: "W trakcie", priority: "Wysoki" },
+    { id: "t4", title: "Analiza akt sądowych", caseId: "c5", assignedTo: "u3", createdBy: "u2", dueDate: "2025-05-30", status: "Do zrobienia", priority: "Niski" },
+  ],
+  timeEntries: [
+    { id: "te1", caseId: "c1", userId: "u2", date: "2024-01-20", hours: 2.5, description: "Analiza dokumentów prawnych", billed: true },
+    { id: "te2", caseId: "c1", userId: "u2", date: "2024-01-25", hours: 3, description: "Przygotowanie pozwu", billed: true },
+    { id: "te3", caseId: "c2", userId: "u1", date: "2024-02-22", hours: 4, description: "Spotkanie z klientem", billed: true },
+    { id: "te4", caseId: "c3", userId: "u2", date: "2024-03-05", hours: 5, description: "Analiza akt sprawy karnej", billed: false },
+    { id: "te5", caseId: "c5", userId: "u3", date: "2024-04-15", hours: 2, description: "Zebranie dokumentów", billed: false },
+  ],
+};
