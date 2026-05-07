@@ -2,6 +2,7 @@
   "name": "legal-office-system",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://coffeecod3r.github.io/legal-office-system",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
