@@ -7,63 +7,160 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css" />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: 'Crimson Pro', Georgia, serif; }
+
       :root {
-        --color-background-primary: #ffffff;
-        --color-background-secondary: #f5f4f0;
-        --color-background-tertiary: #eeecea;
-        --color-background-info: #e6f1fb;
-        --color-background-danger: #fcebeb;
-        --color-background-success: #eaf3de;
-        --color-background-warning: #faeeda;
-        --color-text-primary: #1a1a18;
-        --color-text-secondary: #6b6a66;
-        --color-text-tertiary: #9a9994;
-        --color-text-info: #185fa5;
-        --color-text-danger: #a32d2d;
-        --color-text-success: #3b6d11;
-        --color-text-warning: #854f0b;
-        --color-border-tertiary: rgba(0,0,0,0.08);
-        --color-border-secondary: rgba(0,0,0,0.15);
-        --color-border-primary: rgba(0,0,0,0.25);
-        --color-border-info: #85b7eb;
-        --color-border-danger: #f09595;
-        --color-border-success: #97c459;
-        --color-border-warning: #fac775;
-        --font-sans: 'Crimson Pro', Georgia, serif;
-        --font-serif: Georgia, serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --border-radius-md: 8px;
-        --border-radius-lg: 12px;
-        --border-radius-xl: 16px;
+        /* ── Tła ── */
+        --bg-page:       #f0ede8;
+        --bg-card:       #ffffff;
+        --bg-input:      #faf9f7;
+        --bg-hover:      #f5f3ef;
+        --bg-active:     #ede9e1;
+
+        /* ── Tekst ── */
+        --txt-primary:   #171614;
+        --txt-secondary: #54524d;
+        --txt-muted:     #888580;
+        --txt-inverse:   #ffffff;
+
+        /* ── Bordy ── */
+        --brd-light:     #dedad4;
+        --brd-mid:       #c8c4bc;
+        --brd-strong:    #a09c94;
+
+        /* ── Akcenty ── */
+        --gold:          #b8892a;
+        --gold-bg:       #fdf3dc;
+        --gold-brd:      #e8c878;
+        --gold-txt:      #7a5a10;
+
+        /* ── Status: zielony ── */
+        --green:         #2d7a3a;
+        --green-bg:      #e8f5eb;
+        --green-brd:     #8ecf9a;
+        --green-txt:     #1d5228;
+
+        /* ── Status: czerwony ── */
+        --red:           #c0392b;
+        --red-bg:        #fdecea;
+        --red-brd:       #f0a8a0;
+        --red-txt:       #8b1a12;
+
+        /* ── Status: niebieski ── */
+        --blue:          #1a5fa8;
+        --blue-bg:       #e6f0fb;
+        --blue-brd:      #90bce8;
+        --blue-txt:      #0e3d72;
+
+        /* ── Status: fioletowy ── */
+        --purple:        #6240b0;
+        --purple-bg:     #f0ecfd;
+        --purple-brd:    #c0aaf0;
+        --purple-txt:    #3e2580;
+
+        /* ── Status: turkusowy ── */
+        --teal:          #0d7a60;
+        --teal-bg:       #e2f4ef;
+        --teal-brd:      #80d0b8;
+        --teal-txt:      #084d3c;
+
+        /* ── Szary ── */
+        --gray:          #606060;
+        --gray-bg:       #f0eeea;
+        --gray-brd:      #c8c4bc;
+        --gray-txt:      #404040;
+
+        /* ── Cień ── */
+        --shadow-sm:     0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+        --shadow-md:     0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+        --shadow-lg:     0 12px 40px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.08);
       }
+
       @media (prefers-color-scheme: dark) {
         :root {
-          --color-background-primary: #1e1e1c;
-          --color-background-secondary: #2a2a27;
-          --color-background-tertiary: #141412;
-          --color-background-info: #0c2540;
-          --color-background-danger: #2d1010;
-          --color-background-success: #112008;
-          --color-background-warning: #2d1e08;
-          --color-text-primary: #f0ede8;
-          --color-text-secondary: #a09d98;
-          --color-text-tertiary: #6a6865;
-          --color-text-info: #85b7eb;
-          --color-text-danger: #f09595;
-          --color-text-success: #97c459;
-          --color-text-warning: #fac775;
-          --color-border-tertiary: rgba(255,255,255,0.08);
-          --color-border-secondary: rgba(255,255,255,0.15);
-          --color-border-primary: rgba(255,255,255,0.25);
+          --bg-page:       #111110;
+          --bg-card:       #1c1b19;
+          --bg-input:      #252420;
+          --bg-hover:      #2a2926;
+          --bg-active:     #343230;
+
+          --txt-primary:   #f0ede8;
+          --txt-secondary: #b0ada8;
+          --txt-muted:     #706d68;
+          --txt-inverse:   #111110;
+
+          --brd-light:     #2e2c28;
+          --brd-mid:       #3e3c38;
+          --brd-strong:    #585450;
+
+          --gold:          #d4a840;
+          --gold-bg:       #2a2210;
+          --gold-brd:      #6a5018;
+          --gold-txt:      #e8c868;
+
+          --green:         #3a9e4a;
+          --green-bg:      #0c2010;
+          --green-brd:     #1e5028;
+          --green-txt:     #78d088;
+
+          --red:           #e05040;
+          --red-bg:        #240c0c;
+          --red-brd:       #601818;
+          --red-txt:       #f09080;
+
+          --blue:          #4a90d8;
+          --blue-bg:       #0c1a2c;
+          --blue-brd:      #1a3a60;
+          --blue-txt:      #88bce8;
+
+          --purple:        #9070d8;
+          --purple-bg:     #180e2a;
+          --purple-brd:    #3a2060;
+          --purple-txt:    #c0a0f0;
+
+          --teal:          #20b890;
+          --teal-bg:       #082018;
+          --teal-brd:      #105040;
+          --teal-txt:      #60d8b8;
+
+          --gray:          #909090;
+          --gray-bg:       #222220;
+          --gray-brd:      #3a3a38;
+          --gray-txt:      #c0c0c0;
+
+          --shadow-sm:     0 1px 3px rgba(0,0,0,0.3);
+          --shadow-md:     0 4px 12px rgba(0,0,0,0.4);
+          --shadow-lg:     0 12px 40px rgba(0,0,0,0.5);
         }
       }
-      input, select, textarea, button { font-family: inherit; }
+
+      html, body { height: 100%; }
+      body {
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        background: var(--bg-page);
+        color: var(--txt-primary);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Globalne – formularze */
+      input, select, textarea, button { font-family: inherit; font-size: 14px; color: inherit; }
+      input::placeholder, textarea::placeholder { color: var(--txt-muted); }
+
+      /* Scrollbar */
       ::-webkit-scrollbar { width: 6px; height: 6px; }
       ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: var(--color-border-secondary); border-radius: 3px; }
+      ::-webkit-scrollbar-thumb { background: var(--brd-mid); border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--brd-strong); }
+
+      /* Focus ring */
+      :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+      /* Animacja ładowania */
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .spin { animation: spin 0.8s linear infinite; }
     </style>
-    <script type="module" crossorigin src="/legal-office-system/assets/index-COg_ENS8.js"></script>
+    <script type="module" crossorigin src="/legal-office-system/assets/index-ByW0Dl42.js"></script>
   </head>
   <body>
     <div id="root"></div>
